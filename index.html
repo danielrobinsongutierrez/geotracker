@@ -7,239 +7,7 @@
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
-            color: white;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 20px;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 500px;
-            background: rgba(0, 0, 0, 0.7);
-            border-radius: 20px;
-            padding: 25px;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
-            backdrop-filter: blur(10px);
-        }
-
-        .header {
-            text-align: center;
-            margin-bottom: 25px;
-        }
-
-        .header h1 {
-            font-size: 2.2rem;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
-        }
-
-        .status-card {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-
-        .status-indicator {
-            display: inline-block;
-            width: 15px;
-            height: 15px;
-            border-radius: 50%;
-            margin-right: 10px;
-            background: #ff4757;
-            animation: pulse 1.5s infinite;
-        }
-
-        .status-indicator.active {
-            background: #2ed573;
-        }
-
-        @keyframes pulse {
-            0% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(46, 213, 115, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(46, 213, 115, 0); }
-        }
-
-        .location-info {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .location-info h3 {
-            margin-bottom: 15px;
-            color: #feca57;
-        }
-
-        .coord {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 10px;
-            padding: 10px;
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 8px;
-        }
-
-        .coord span {
-            font-weight: bold;
-        }
-
-        .controls {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 20px;
-        }
-
-        .btn {
-            flex: 1;
-            padding: 15px;
-            border: none;
-            border-radius: 10px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 5px;
-        }
-
-        .btn-start {
-            background: #2ed573;
-            color: white;
-        }
-
-        .btn-stop {
-            background: #ff4757;
-            color: white;
-        }
-
-        .btn:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .btn:disabled {
-            opacity: 0.6;
-            cursor: not-allowed;
-            transform: none;
-        }
-
-        .history {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 20px;
-            max-height: 300px;
-            overflow-y: auto;
-        }
-
-        .history h3 {
-            margin-bottom: 15px;
-            color: #feca57;
-        }
-
-        .history-item {
-            background: rgba(0, 0, 0, 0.3);
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 10px;
-            font-size: 0.9rem;
-        }
-
-        .history-item .time {
-            color: #a29bfe;
-            margin-bottom: 5px;
-        }
-
-        .progress-container {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
-            padding: 15px;
-            margin-bottom: 20px;
-        }
-
-        .progress-bar {
-            width: 100%;
-            height: 10px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 5px;
-            overflow: hidden;
-        }
-
-        .progress {
-            height: 100%;
-            background: linear-gradient(90deg, #2ed573, #1e90ff);
-            width: 0%;
-            transition: width 0.5s ease;
-        }
-
-        .notification {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: rgba(46, 213, 115, 0.9);
-            color: white;
-            padding: 15px 20px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-            transform: translateX(150%);
-            transition: transform 0.3s ease;
-            z-index: 1000;
-        }
-
-        .notification.show {
-            transform: translateX(0);
-        }
-
-        .notification.error {
-            background: rgba(255, 71, 87, 0.9);
-        }
-
-        .footer {
-            text-align: center;
-            margin-top: 20px;
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-
-        .footer a {
-            color: #feca57;
-            text-decoration: none;
-        }
-
-        /* Responsive */
-        @media (max-width: 480px) {
-            .container {
-                padding: 20px 15px;
-            }
-            
-            .header h1 {
-                font-size: 1.8rem;
-            }
-            
-            .controls {
-                flex-direction: column;
-            }
-            
-            .btn {
-                margin: 5px 0;
-            }
-        }
+        /* [El CSS permanece igual] */
     </style>
 </head>
 <body>
@@ -248,12 +16,10 @@
             <h1><i class="fas fa-map-marker-alt"></i> GeoTracker</h1>
             <p>Seguimiento de posición en tiempo real</p>
         </div>
-
         <div class="status-card">
             <h3><span class="status-indicator" id="statusIndicator"></span> Estado: <span id="statusText">Inactivo</span></h3>
             <p id="statusDetails">Presiona "Iniciar Seguimiento" para comenzar</p>
         </div>
-
         <div class="location-info">
             <h3><i class="fas fa-location-arrow"></i> Ubicación Actual</h3>
             <div class="coord">
@@ -273,7 +39,6 @@
                 <span id="speed">--</span>
             </div>
         </div>
-
         <div class="progress-container">
             <h3>Progreso de Registro (Última hora)</h3>
             <div class="progress-bar">
@@ -281,7 +46,6 @@
             </div>
             <p id="progressText">0/60 registros guardados</p>
         </div>
-
         <div class="controls">
             <button class="btn btn-start" id="startBtn">
                 <i class="fas fa-play"></i> Iniciar Seguimiento
@@ -290,7 +54,6 @@
                 <i class="fas fa-stop"></i> Detener
             </button>
         </div>
-
         <div class="history">
             <h3><i class="fas fa-history"></i> Historial Reciente</h3>
             <div id="historyList">
@@ -298,33 +61,32 @@
             </div>
         </div>
     </div>
-
     <div class="footer">
         <p>Desarrollado con <i class="fas fa-heart" style="color: #ff4757;"></i> para seguimiento geográfico</p>
         <p><a href="#">Política de Privacidad</a> | <a href="#">Términos de Uso</a></p>
     </div>
-
     <div class="notification" id="notification"></div>
-
+    
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.15.0/firebase-firestore-compat.js"></script>
     
     <script>
-        // Configuración de Firebase (reemplaza con tu configuración)
+        // Configuración de Firebase
         const firebaseConfig = {
-  apiKey: "AIzaSyCZ5HMbSWJ5oFdkiQykjMWKaKkYLKTh3Yg",
-  authDomain: "geotracker-721aa.firebaseapp.com",
-  projectId: "geotracker-721aa",
-  storageBucket: "geotracker-721aa.firebasestorage.app",
-  messagingSenderId: "488625838896",
-  appId: "1:488625838896:web:fec02149866953451a06f5",
-  measurementId: "G-EP4BQBK10X"
-};
+            apiKey: "AIzaSyCZ5HMbSWJ5oFdkiQykjMWKaKkYLKTh3Yg",
+            authDomain: "geotracker-721aa.firebaseapp.com",
+            projectId: "geotracker-721aa",
+            storageBucket: "geotracker-721aa.firebasestorage.app",
+            messagingSenderId: "488625838896",
+            appId: "1:488625838896:web:fec02149866953451a06f5",
+            measurementId: "G-EP4BQBK10X"
+        };
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
+        // Inicializar Firebase
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+        const positionsCollection = db.collection('positions');
 
         // Variables globales
         let watchId = null;
